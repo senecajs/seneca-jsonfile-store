@@ -130,6 +130,11 @@ testing, or new features please get in touch.
 npm run test
 ```
 
+The tests run on the Node.js test runner (`node --test`) with
+`node:assert/strict`, and need Node.js 24 or later (`.nvmrc` selects
+24). `npm test` fails if line coverage of `jsonfile-store.js` drops
+below 40%. `npm run coverage` also writes `test/lcov.info`.
+
 ## Background
 
 This plugin stores data as JSON files on disk.

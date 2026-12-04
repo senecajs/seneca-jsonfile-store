@@ -33,8 +33,13 @@ First version published as `@seneca/jsonfile-store`. Versions up to
 * `seneca.util.deepextend` is replaced by `seneca.util.deep` (no
   `SENECA_DEP_UTIL_DEEPEXTEND` warning), and the deprecated
   `fs.exists` by `fs.stat`.
-* Tests run with `@hapi/lab` 26 and the basic group of
-  `@seneca/store-test` 7. Travis CI configuration removed.
+* Tests run with the basic group of `@seneca/store-test` 7. Travis CI
+  configuration removed.
+* Tests run on the Node.js test runner (`node --test`) with
+  `node:assert/strict`. `@hapi/lab` and `@hapi/code` are removed from
+  the development dependencies. The 54 tests are the same. `npm test`
+  still fails below 40% line coverage. The repository has an `.nvmrc`
+  that selects Node.js 24.
 * `package-lock.json` is no longer committed.
 
 ## 1.1.0 2018-12-02
