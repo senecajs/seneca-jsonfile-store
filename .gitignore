@@ -20,4 +20,5 @@ test/db/**/*.json.DELETE
 
 docs/annotated
 docs/coverage.html
+test/lcov.info
 package-lock.json
