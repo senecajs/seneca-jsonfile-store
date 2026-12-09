@@ -16,8 +16,9 @@
     "coverage": "node --test --test-timeout=11111 --experimental-test-coverage --test-coverage-include=jsonfile-store.js --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/lcov.info \"test/*.test.js\"",
     "prettier": "prettier --write --no-semi --single-quote *.js test/*.js",
     "clean-npm": "rm -rf node_modules package-lock.json",
-    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"`; echo TAG: v$REPO_VERSION; git commit -a -m v$REPO_VERSION; git tag v$REPO_VERSION; git push --tags;",
-    "repo-publish": "npm run repo-tag; npm publish --access public"
+    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a --allow-empty -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
+    "repo-publish": "npm i --registry=https://registry.npmjs.org && npm run repo-publish-quick",
+    "repo-publish-quick": "npm test && npm run repo-tag && npm publish --access public --registry=https://registry.npmjs.org"
   },
   "repository": {
     "type": "git",
